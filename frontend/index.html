@@ -1,35 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" href="static/icons/favicon.ico" type="image/x-icon">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloc de Notas</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <link rel="icon" href="static/icons/favicon.ico" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Notas — Gestor de Notas SQLite</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-theme="dark">
   <div class="container">
-    <div class="header">
+    <header class="header glass">
       <div class="logo-title-container">
-        <img src="static/images/logo.png" alt="Logo del proyecto" class="logo">
-        <h1>Bloc de Notas</h1>
+        <img src="static/images/logo.png" alt="Logo CRM Notas" class="logo" />
+        <div>
+          <h1>CRM Notas</h1>
+          <p class="subtitle">Organizador rápido con SQLite, prioridades y exportación</p>
+        </div>
       </div>
-      <div class="theme-toggle-container">
-        <button id="themeToggle">🌙</button>
+      <div class="header-actions">
+        <div class="stats-pill" id="statsPill">0 notas · 0 importantes</div>
+        <button id="exportJsonBtn" class="btn-outline" type="button" title="Exportar JSON">JSON</button>
+        <button id="exportMdBtn" class="btn-outline" type="button" title="Exportar Markdown">MD</button>
+        <button id="themeToggle" class="btn-icon" type="button" title="Cambiar tema">☀️</button>
       </div>
-    </div>
-    <div class="controls-container">
+    </header>
+
+    <section class="controls-container glass">
       <div class="input-section">
-        <textarea id="note" placeholder="Escribe tu nota aquí..."></textarea>
-        <select id="category">
-          <option value="Personal">Personal</option>
-          <option value="Aprendizaje">Aprendizaje</option>
-          <option value="Creación de Programas">Creación de Programas</option>
-          <option value="Juegos">Juegos</option>
-        </select>
-        <button id="saveBtn">Guardar Nota</button>
+        <textarea id="note" placeholder="Escribe tu nota aquí... (Atajo: Ctrl + Enter para guardar)"></textarea>
+        <div class="input-row">
+          <select id="category">
+            <option value="Personal">Personal</option>
+            <option value="Aprendizaje">Aprendizaje</option>
+            <option value="Creación de Programas">Creación de Programas</option>
+            <option value="Juegos">Juegos</option>
+          </select>
+          <button id="saveBtn" class="btn-primary" type="button">Guardar Nota</button>
+        </div>
       </div>
+
       <div class="filter-section">
+        <input type="search" id="searchInput" placeholder="Buscar por texto o categoría..." />
         <select id="filterCategory">
           <option value="all">Todas las categorías</option>
           <option value="Personal">Personal</option>
@@ -37,19 +48,22 @@
           <option value="Creación de Programas">Creación de Programas</option>
           <option value="Juegos">Juegos</option>
         </select>
-        <button id="filterImportantBtn">Mostrar solo importantes</button>
+        <button id="filterImportantBtn" class="btn-outline" type="button">⭐ Solo importantes</button>
       </div>
-    </div>
-    <div id="savedNotes" class="notes-grid"></div>
+    </section>
+
+    <section id="savedNotes" class="notes-grid"></section>
+
     <div class="pagination">
-      <button id="prevBtn">Anterior</button>
-      <button id="nextBtn">Siguiente</button>
+      <button id="prevBtn" class="btn-outline" type="button">&larr; Anterior</button>
+      <span id="pageInfo" class="page-info">Página 1</span>
+      <button id="nextBtn" class="btn-outline" type="button">Siguiente &rarr;</button>
     </div>
   </div>
 
   <!-- Modal para editar notas -->
   <div id="editModal" class="modal">
-    <div class="modal-content">
+    <div class="modal-content glass">
       <span class="close-modal">&times;</span>
       <h2>Editar Nota</h2>
       <textarea id="editNoteContent" placeholder="Edita tu nota aquí..."></textarea>
@@ -59,55 +73,42 @@
         <option value="Creación de Programas">Creación de Programas</option>
         <option value="Juegos">Juegos</option>
       </select>
-      <button id="saveEditBtn">Guardar Cambios</button>
+      <button id="saveEditBtn" class="btn-primary" type="button">Guardar Cambios</button>
     </div>
   </div>
 
-  <!-- Mensaje de confirmación para eliminar -->
+  <!-- Confirmación para eliminar -->
   <div id="deleteConfirmation" class="modal">
-    <div class="modal-content">
+    <div class="modal-content glass">
       <h2>¿Eliminar nota?</h2>
-      <p>¿Estás seguro de que deseas eliminar esta nota? Esta acción no se puede deshacer.</p>
+      <p>Esta acción eliminará la nota de SQLite y no se puede deshacer.</p>
       <div class="confirmation-buttons">
-        <button id="confirmDeleteBtn">Sí, eliminar</button>
-        <button id="cancelDeleteBtn">Cancelar</button>
+        <button id="confirmDeleteBtn" class="btn-danger" type="button">Sí, eliminar</button>
+        <button id="cancelDeleteBtn" class="btn-outline" type="button">Cancelar</button>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-left">
-        <img src="static/images/logo.png" alt="Logo del proyecto" class="footer-logo">
-        <p class="footer-text">Bloc de Notas es un proyecto creado para organizar tus ideas de manera simple y eficiente.</p>
+  <footer class="footer glass">
+    <div class="footer-left">
+      <img src="static/images/logo.png" alt="Logo" class="footer-logo" />
+      <p class="footer-text">CRM Notas · Desarrollado por Andrés Graterol (<a href="https://a-graterol.github.io" target="_blank" rel="noopener noreferrer">a-graterol.github.io</a>)</p>
+    </div>
+    <div class="footer-right">
+      <div class="social-links">
+        <a href="https://github.com/A-Graterol" target="_blank" rel="noopener noreferrer" class="social-link">
+          <img src="static/icons/github.png" alt="GitHub" class="social-icon" />
+        </a>
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-graterol-1b8736234" target="_blank" rel="noopener noreferrer" class="social-link">
+          <img src="static/icons/linkedin.png" alt="LinkedIn" class="social-icon" />
+        </a>
       </div>
-      <div class="footer-right">
-        <div class="social-section">
-          <h3>Sígueme en:</h3>
-          <div class="social-links">
-            <a href="https://wa.me/+584123612634" target="_blank" class="social-link">
-              <img src="static/icons/whatsapp.png" alt="WhatsApp" class="social-icon">
-            </a>
-            <a href="https://github.com/A-Graterol/A-Graterol" target="_blank" class="social-link">
-              <img src="static/icons/github.png" alt="GitHub" class="social-icon">
-            </a>
-            <a href="https://ve.linkedin.com/in/andr%C3%A9s-graterol-1b8736234?trk=profile-badge" target="_blank" class="social-link">
-              <img src="static/icons/linkedin.png" alt="LinkedIn" class="social-icon">
-            </a>
-          </div>
-        </div>
-        <div class="tech-section">
-          <h3>Hecho con:</h3>
-          <div class="tech-logos">
-            <img src="static/icons/html.png" alt="HTML" class="tech-icon">
-            <img src="static/icons/css.png" alt="CSS" class="tech-icon">
-            <img src="static/icons/javascript.png" alt="JavaScript" class="tech-icon">
-            <img src="static/icons/nodejs.png" alt="Nodejs" class="tech-icon">
-            <img src="static/icons/SQLite.png" alt="SQLite" class="tech-icon">
-            <!-- Agrega más logos según las tecnologías que hayas usado -->
-          </div>
-        </div>
+      <div class="tech-logos">
+        <img src="static/icons/html.png" alt="HTML" class="tech-icon" />
+        <img src="static/icons/css.png" alt="CSS" class="tech-icon" />
+        <img src="static/icons/javascript.png" alt="JavaScript" class="tech-icon" />
+        <img src="static/icons/nodejs.png" alt="Node.js" class="tech-icon" />
+        <img src="static/icons/SQLite.png" alt="SQLite" class="tech-icon" />
       </div>
     </div>
   </footer>
