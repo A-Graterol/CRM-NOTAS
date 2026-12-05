@@ -51,6 +51,7 @@ body[data-theme="dark"] {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 

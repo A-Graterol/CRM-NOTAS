@@ -29,7 +29,7 @@
       <div class="input-section">
         <textarea id="note" placeholder="Escribe tu nota aquí... (Atajo: Ctrl + Enter para guardar)"></textarea>
         <div class="input-row">
-          <select id="category">
+          <select id="category" title="Categoría de la nota" aria-label="Categoría de la nota">
             <option value="Personal">Personal</option>
             <option value="Aprendizaje">Aprendizaje</option>
             <option value="Creación de Programas">Creación de Programas</option>
@@ -41,7 +41,7 @@
 
       <div class="filter-section">
         <input type="search" id="searchInput" placeholder="Buscar por texto o categoría..." />
-        <select id="filterCategory">
+        <select id="filterCategory" title="Filtrar por categoría" aria-label="Filtrar por categoría">
           <option value="all">Todas las categorías</option>
           <option value="Personal">Personal</option>
           <option value="Aprendizaje">Aprendizaje</option>
@@ -67,7 +67,7 @@
       <span class="close-modal">&times;</span>
       <h2>Editar Nota</h2>
       <textarea id="editNoteContent" placeholder="Edita tu nota aquí..."></textarea>
-      <select id="editNoteCategory">
+      <select id="editNoteCategory" title="Editar categoría de la nota" aria-label="Editar categoría de la nota">
         <option value="Personal">Personal</option>
         <option value="Aprendizaje">Aprendizaje</option>
         <option value="Creación de Programas">Creación de Programas</option>
